@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readify - Discover Your Next Favorite Book</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .book-cover {
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+        }
+        
+        .stats-section {
+            background: #f8f9fa;
+        }
+        
+        .stat-card {
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            color: white;
+        }
+        
+        .badge-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        footer a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-book-half"></i> Readify
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center position-relative">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <i class="bi bi-stars display-1 mb-4"></i>
+                    <h1 class="display-3 fw-bold mb-4">Discover Your Next Favorite Book</h1>
+                    <p class="lead mb-5">AI-powered recommendations tailored to your reading taste. Find books you'll love in seconds.</p>
+                    <a href="about.html" class="btn btn-light btn-lg px-5 py-3 rounded-pill">
+                        Get Started <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number">10K+</div>
+                        <p class="text-muted mb-0">Books Available</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number">5M+</div>
+                        <p class="text-muted mb-0">Recommendations</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <p class="text-muted mb-0">Satisfaction Rate</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number">250K+</div>
+                        <p class="text-muted mb-0">Happy Readers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Books Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <i class="bi bi-graph-up-arrow text-primary display-5"></i>
+                <h2 class="display-5 fw-bold mt-3">Trending This Week</h2>
+                <p class="text-muted">Discover what everyone's reading right now</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="book-cover">🌌</div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">The Midnight Library</h5>
+                            <p class="text-muted mb-2">Matt Haig</p>
+                            <p class="card-text small text-secondary">A dazzling novel about possibility and choices</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <span class="fw-bold">4.5</span>
+                                </div>
+                                <span class="badge badge-custom">Fiction</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="book-cover" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">🚀</div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Project Hail Mary</h5>
+                            <p class="text-muted mb-2">Andy Weir</p>
+                            <p class="card-text small text-secondary">A lone astronaut must save humanity</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <span class="fw-bold">4.8</span>
+                                </div>
+                                <span class="badge badge-custom">Sci-Fi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="book-cover" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">💎</div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">The Seven Husbands</h5>
+                            <p class="text-muted mb-2">Taylor Jenkins Reid</p>
+                            <p class="card-text small text-secondary">A legendary actress tells her story</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <span class="fw-bold">4.7</span>
+                                </div>
+                                <span class="badge badge-custom">Romance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="book-cover" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">⚡</div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Atomic Habits</h5>
+                            <p class="text-muted mb-2">James Clear</p>
+                            <p class="card-text small text-secondary">Tiny changes, remarkable results</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                    <span class="fw-bold">4.9</span>
+                                </div>
+                                <span class="badge badge-custom">Self-Help</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Why Choose Readify?</h2>
+                <p class="text-muted">The smartest way to discover your next great read</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 text-center">
+                    <div class="feature-icon bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">AI-Powered</h4>
+                    <p class="text-muted">Our smart algorithm learns your preferences and suggests books you'll actually love</p>
+                </div>
+
+                <div class="col-lg-4 text-center">
+                    <div class="feature-icon bg-danger bg-opacity-10 text-danger">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Personalized</h4>
+                    <p class="text-muted">Every recommendation is tailored specifically to your unique reading taste</p>
+                </div>
+
+                <div class="col-lg-4 text-center">
+                    <div class="feature-icon bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-award-fill"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Curated</h4>
+                    <p class="text-muted">Handpicked selections from bestsellers to hidden gems across all genres</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 text-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="container">
+            <h2 class="display-5 fw-bold mb-4">Ready to Find Your Next Favorite Book?</h2>
+            <p class="lead mb-4">Join thousands of readers discovering amazing books every day</p>
+            <a href="contact.html" class="btn btn-light btn-lg px-5 py-3 rounded-pill">
+                Get Started Now <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-book-half"></i> Readify
+                    </h5>
+                    <p class="text-muted">Building tomorrow's digital experiences, today.</p>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="about.html">Services</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Services</h6>
+                    <ul class="list-unstyled text-muted">
+                        <li class="mb-2">Book Recommendations</li>
+                        <li class="mb-2">Reading Lists</li>
+                        <li class="mb-2">Book Reviews</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Connect</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="fs-4"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="fs-4"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="fs-4"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4 border-secondary">
+            
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2025 Readify. Built with Bootstrap 5. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
