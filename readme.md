@@ -66,8 +66,9 @@ Skills Developed:
 For any questions about this project:
 
 Email: [rasmimahanandi@gmail.com]
-GitHub: [@Rasmi04]
-LinkedIn: [Your Name]
+GitHub: [@rasmi04]
+LinkedIn: [rasmi_mahanandi]
+
 
 
 Built with ❤️ using Bootstrap 5
